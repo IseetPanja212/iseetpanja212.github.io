@@ -8,6 +8,6 @@ There are no trackers, and it loads nothing from other websites. The record play
 
 ## Credits
 
-The scenes use some free 3D models. The plant, sunglasses, watch and car use models and materials by Eric Chadwick, and the chess set is by the MaterialX Project and Ed Mackey, all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some were repainted.
+The scenes use some free 3D models. The plant, sunglasses and car use models and materials by Eric Chadwick, and the chess set is by the MaterialX Project and Ed Mackey, all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some were repainted.
 
 Please don't reuse the photos.

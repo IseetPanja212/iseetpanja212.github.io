@@ -4518,7 +4518,7 @@ const LIKES = [
   { n: 'Building watches', bg: '#17324a', ink: '#f5ead2', art: 'watch', text: "I built this one myself. I haven't made another in a while, because parts cost a fortune now. Look at the hands. It's keeping your time." },
   { n: 'Video games', bg: '#5b3fd0', ink: '#ffffff', guess: 'game', text: 'Give me a big world and I will get lost in it on purpose. These are the five series I keep going back to. Can you name them?' },
   { n: 'Obscure sci-fi', bg: '#0f1330', ink: '#ffdf8a', guess: 'book', text: 'I go looking for the odd ones, with ideas mainstream sci-fi stays away from. Name all five and we should talk.' },
-  { n: 'Movies', bg: '#1a1a1a', ink: '#f2f2f2', guess: 'movie', text: 'Mostly older ones, plus a few recent ones that earned it. Here are twenty-one I love, with the titles left off. How many can you get?' },
+  { n: 'Movies', bg: '#1a1a1a', ink: '#f2f2f2', guess: 'movie', text: 'Mostly older ones, plus a few recent ones that earned it. Here are sixteen I love, with the titles left off. How many can you get?' },
   { n: 'Cooking', bg: '#f6d95f', ink: '#1b1d22', art: 'plate', text: "I try to cook a new cuisine every week. These are the ones that looked good enough to photograph." },
   { n: 'Working with me', bg: '#8fb3ff', ink: '#17173a', art: 'carry', text: "I think a teammate would say determined, helpful and easy to work with. But I'm an analyst, so I'd tell you to ask them." },
 ];
@@ -4563,7 +4563,7 @@ const COVERS = (() => {
 function aboutPage(root) {
   const pic = (i, cls) => { const [n, alt] = PHOTOS[i]; return `<img class="${cls}" src="${photo(n)}" alt="${alt}">`; }, print_ = i => pic(i, 'im') + `<span>${PHOTOS[i][2]}</span>`;
   root.innerHTML = `<div class="ab"><div class="ab_l"><div class="ab_s"><div class="ab_d" aria-hidden="true"><i><b>Side B</b></i></div><div class="ab_b"><span class="ab_k"></span><span class="ab_e l"></span><span class="ab_e t"></span><span class="ab_e r"></span><span class="ab_e b"></span><div class="ab_c"><p class="ab_t"><b>Iseet Panja</b><span>Side B</span></p><div class="ab_p"></div><p class="ab_cap" aria-hidden="true"></p><form class="ab_g" hidden><p class="ab_q"><label for="film"></label><span></span></p><div><input id="film" autocomplete="off" spellcheck="false" placeholder="Type its name"><button>Guess</button></div><p class="ab_n"><span role="status"></span><button type="button" data-f="0">Tell me</button><button type="button" data-f="-1" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ab_o"></span><button type="button" data-f="1" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></p></form></div></div><div class="ab_cat" aria-hidden="true"></div>${[1, 2].map(i => `<button type="button" class="ab_pr p${i}" aria-label="Put this photo on the cover">${print_(i)}</button>`).join('')}</div></div>
-  <div class="ab_r"><h2 id="ah">Hi, I'm Iseet</h2><p>I'm from Kolkata. I picked electronics engineering because it looked like the next big thing, and because it sat right between hardware and software. Best of both, I figured. Then I got a programming job, and it wasn't for me.</p><p>Consulting as a business analyst was. Someone hands you a mess, you work out what's really going on, and then you explain it to the people who have to decide. I liked it enough to get a master's in it.</p><p>These days I manage projects, and the analyzing has leaked into the rest of my life. The older I get, the more I take my time and think before I jump in.</p><ol>${LIKES.map((l, i) => `<li><button type="button" aria-expanded="false"><span>B${i + 1}</span><b>${l.n}</b><i aria-hidden="true"><s></s><s></s><s></s></i></button><div><p>${l.text}</p></div></li>`).join('')}</ol><details class="ab_x"><summary>Credits for the scenes</summary><p>I built these scenes with Claude and Blender. The plant, sunglasses, watch and car use models and materials by Eric Chadwick, and the chess set is by the MaterialX Project and Ed Mackey (all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, some repainted). Earth images come from the three.js project.</p></details></div></div>`;
+  <div class="ab_r"><h2 id="ah">Hi, I'm Iseet</h2><p>I'm from Kolkata. I picked electronics engineering because it looked like the next big thing, and because it sat right between hardware and software. Best of both, I figured. Then I got a programming job, and it wasn't for me.</p><p>Consulting as a business analyst was. Someone hands you a mess, you work out what's really going on, and then you explain it to the people who have to decide. I liked it enough to get a master's in it.</p><p>These days I manage projects, and the analyzing has leaked into the rest of my life. The older I get, the more I take my time and think before I jump in.</p><ol>${LIKES.map((l, i) => `<li><button type="button" aria-expanded="false"><span>B${i + 1}</span><b>${l.n}</b><i aria-hidden="true"><s></s><s></s><s></s></i></button><div><p>${l.text}</p></div></li>`).join('')}</ol><details class="ab_x"><summary>Credits for the scenes</summary><p>I built these scenes with Claude and Blender. The plant, sunglasses and car use models and materials by Eric Chadwick, and the chess set is by the MaterialX Project and Ed Mackey (all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, some repainted). Earth images come from the three.js project.</p></details></div></div>`;
   const q = s => root.querySelector(s), box = q('.ab_p'), cover = q('.ab_c'), name = q('.ab_t b'), rows = [...root.querySelectorAll('.ab_r li')], order = [0, 1, 2]; let at = -1, t = 0, cv = null, g = null, art = '', film = 0, set_ = [], kind = '', where_ = {}, mx = 0, my = 0, x = 0, y = 0, turning = 0; const S = q('.ab_s'), body = q('.ab_b'), form = q('.ab_g'), guess = form.querySelector('input'), said = form.querySelector('[role=status]'), solved = new Set();
   const plain = v => v.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/^(the|a|an) /, '').replace(/ +/g, ' ').trim();
   const key = () => kind + film, ask = () => { const f = set_[film], done = solved.has(key()); form.classList.toggle('done', done); form.querySelector('label').textContent = `Can you guess the ${kind}?`; form.querySelector('.ab_q span').textContent = f[1]; said.textContent = done ? f[2] : ''; guess.value = ''; form.querySelector('.ab_o').textContent = `${film + 1} of ${set_.length}`; };
@@ -4596,20 +4596,15 @@ const GUESS = {
     ['rain', '1982', 'Blade Runner (1982)', ['blade runner', 'bladerunner']],
     ['case', '1994', 'Pulp Fiction (1994)', ['pulp fiction']],
     ['midnight', '1998', 'Dark City (1998)', ['dark city']],
-    ['keysong', '2018', 'Green Book (2018)', ['green book']],
     ['bone', '1968', '2001: A Space Odyssey (1968)', ['2001 a space odyssey', '2001', 'space odyssey']],
-    ['maze', '1980', 'The Shining (1980)', ['shining']],
     ['runway', '1942', 'Casablanca (1942)', ['casablanca']],
-    ['camp', '1982', 'The Thing (1982)', ['thing']],
     ['heat', '1995', 'Heat (1995)', ['heat']],
-    ['clocks', '2014', 'Interstellar (2014)', ['interstellar']],
     ['hats', '2015', 'The Hateful Eight (2015)', ['hateful eight', 'hateful 8']],
     ['plant', '1994', 'Léon: The Professional (1994)', ['leon the professional', 'leon', 'professional']],
     ['money', '1983', 'Scarface (1983)', ['scarface', 'scar face']],
     ['silence', '2002', 'The Pianist (2002)', ['pianist']],
     ['lobby', '2014', 'The Grand Budapest Hotel (2014)', ['grand budapest hotel', 'grand budapest', 'budapest hotel']],
     ['cards', '2000', 'American Psycho (2000)', ['american psycho']],
-    ['miami', '2006', 'Miami Vice (2006)', ['miami vice']],
     ['tunnel', '1994', 'The Shawshank Redemption (1994)', ['shawshank redemption', 'shawshank']],
     ['garlic', '1990', 'Goodfellas (1990)', ['goodfellas', 'good fellas']],
   ],
@@ -4634,13 +4629,13 @@ const GUESS = {
 const REEL = (() => {
   // what moves in each: b = second picture and how it takes over, f = how much the light flickers, bw, haze, wind, and what drifts through the air
   const LOOK = {
-    jury: { b: 'slips', bw: 1 }, shrine: { air: 'dust' }, rain: { air: 'rain', f: .10 }, case: { f: .07, slow: 1 }, midnight: { f: .16 }, keysong: { air: 'dust' }, bone: { b: 'cut' }, maze: { air: 'snow', far: 1, f: .04 }, runway: { bw: 1, air: 'smoke', at: [[.93, .66]] }, camp: { air: 'snow', f: .12 }, heat: { air: 'steam', at: [[.31, .4], [.69, .4]] },
-    clocks: { air: 'dust', f: .08, slow: 1 }, hats: { f: .13, air: 'steam', at: [[.5, .55], [.62, .6]] }, plant: { air: 'dust' }, money: {}, silence: { air: 'ash' }, lobby: { air: 'dust' }, cards: { sheen: 1 }, miami: { f: .06 }, tunnel: { air: 'dust', f: .05, slow: 1 }, garlic: { air: 'steam', at: [[.8, .35], [.88, .38]] },
+    jury: { b: 'slips', bw: 1 }, shrine: { air: 'dust' }, rain: { air: 'rain', f: .10 }, case: { f: .07, slow: 1 }, midnight: { f: .16 }, bone: { b: 'cut' }, runway: { bw: 1, air: 'smoke', at: [[.93, .66]] }, heat: { air: 'steam', at: [[.31, .4], [.69, .4]] },
+    hats: { f: .13, air: 'steam', at: [[.5, .55], [.62, .6]] }, plant: { air: 'dust' }, money: {}, silence: { air: 'ash' }, lobby: { air: 'dust' }, cards: { sheen: 1 }, tunnel: { air: 'dust', f: .05, slow: 1 }, garlic: { air: 'steam', at: [[.8, .35], [.88, .38]] },
     ringland: { wind: 1 }, machines: { wind: 1, air: 'embers' }, leap: { air: 'birds' }, wanted: { b: 'lights', air: 'stars' }, flags: { air: 'smoke', at: [[.2, .1], [.7, .05]], f: .05 }, wish: { air: 'fireflies', f: .05, slow: 1 }, visitors: { f: .07, slow: 1, air: 'dust' }, suns: { haze: 1 }, strings: { f: .06, slow: 1 }, grass: { wind: 1 },
   };
   // where the twelve slips of paper lie, and the order they change their minds
   const SLIPS = /*SLIPS*/[[0.725, 0.244, 0.288], [0.227, 0.252, 0.284], [0.647, 0.476, 0.177], [0.304, 0.5, 0.169], [0.65, 0.636, 0.151], [0.337, 0.632, 0.151], [0.619, 0.772, 0.12], [0.386, 0.771, 0.12], [0.622, 0.844, 0.106], [0.372, 0.848, 0.105], [0.621, 0.925, 0.096], [0.386, 0.922, 0.096]]/*END*/, ORDER = [1, 7, 4, 9, 2, 11, 5, 8, 0, 10, 3, 6];
-  const src = n => window.FILM ? window.FILM[n] : `film/${n}.webp`, cache = {}, get = n => cache[n] = cache[n] || new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src(n); });
+  const src = n => window.FILM ? window.FILM[n] : `film/${n}.webp`, cache = {}, once = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; }), wait = ms => new Promise(f => setTimeout(f, ms)), again = (n, k) => src(n) + (window.FILM ? '' : '?again=' + k), get = n => cache[n] = cache[n] || once(src(n)).catch(() => wait(400).then(() => once(again(n, 1)))).catch(() => wait(1500).then(() => once(again(n, 2)))).catch(e => { delete cache[n]; throw e; });
   const el = document.createElement('div'); el.className = 'reel'; el.innerHTML = '<canvas></canvas><canvas></canvas>'; const [pic, fxc] = el.children; pic.setAttribute('aria-hidden', 'true'); fxc.setAttribute('aria-hidden', 'true'); const fx = fxc.getContext('2d');
   let gl = null, P = null, U = {}, T = [], now = '', want = '', img = null, imgB = null, ready = 0, G2 = null;
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}', FS = `precision highp float;varying vec2 v;uniform sampler2D A,B,D;uniform vec2 S,m;uniform float t,mixB,gain,bw,haze,wind,sheen,ink,zoom;uniform vec4 L[12];
@@ -4661,7 +4656,7 @@ const REEL = (() => {
   }
   const put = (i, im) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); };
   async function load(n) {
-    want = n; ready = 0; if (!gl && !G2) setup(); const l = LOOK[n] || {}; try { const [a, d, b] = await Promise.all([get(n), get(n + '.depth'), l.b ? get(n + '_b') : null]); if (want !== n) return; img = a; imgB = b; if (gl) { put(0, a); put(2, d); put(1, b || a); } now = n; el.classList.remove('lost'); } catch { if (want === n) el.classList.add('lost'); }
+    want = n; ready = 0; if (!gl && !G2) setup(); const l = LOOK[n] || {}; try { const [a, d, b] = await Promise.all([get(n), get(n + '.depth'), l.b ? get(n + '_b') : null]); if (want !== n) return; img = a; imgB = b; if (gl) { put(0, a); put(2, d); put(1, b || a); } now = n; el.classList.remove('lost'); } catch { if (want === n) { el.classList.add('lost'); setTimeout(() => { if (want === n && now !== n) load(n); }, 4000); } }
   }
   const R = i => { const v = Math.sin(i * 91.7 + 4.1) * 43758.5453; return v - Math.floor(v); }, cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
   // things in the air, in front of the picture. w and h are the size of the frame
