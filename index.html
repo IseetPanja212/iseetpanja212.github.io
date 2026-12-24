@@ -137,6 +137,7 @@ dialog{border:0;padding:0;background:#fff;color:#14233c;width:min(780px,calc(100
 @media(max-width:819px){.bx.on{display:flex;flex-direction:column;justify-content:flex-end;padding:20px 14px 16px;min-height:232px}.bx.on h3,.bx.on p,.bx.on .go{position:static;width:auto;transform:none}.bx.on p{margin-top:8px}}
 @media(min-width:820px) and (max-width:1100px){.bx.on{flex:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 14px}.bx.on h3,.bx.on p,.bx.on .go{position:static;width:auto;transform:none}.bx.on p{margin-top:6px}}
 @media(max-width:380px){.pick button{font-size:13.6px}.bar nav{gap:5px!important}.bar nav a,.bar nav button{font-size:14px!important}}
+@media(max-width:819px){#tools .go{gap:6px 16px!important}#tools .go a{font-size:16px}}@media(max-width:380px){#tools .go{gap:6px 13px!important}#tools .go a{font-size:14.5px}}
 </style></head><body data-view="home"><header class="bar"><a class="me" href="#home">Iseet Panja</a><button type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Sound off</span></button><nav aria-label="Sections"><a href="#tools">Tools</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button type="button" id="shortb">Short<span> version</span></button></nav></header>
 <main>
 <section id="home" class="view" aria-label="Welcome"></section>
@@ -286,7 +287,8 @@ function putMotif(box, name, ink) {
 
 
 // Everything on the site comes from these lists. Add an entry and it appears: a new stop on the line, a new record in the crate, or a new project box.
-const app = n => [[`Try ${n}`, `https://iseetpanja212.github.io/${n.toLowerCase()}/`], ['See the code', `https://github.com/IseetPanja212/${n.toLowerCase()}`]], pool = n => [['See the project', `https://github.com/Community-Dreams-Foundation-ProjectPool/${n}`]];
+const STORE = { Keystone: '9NBTJ1FRGWX7', Debrief: '9N9KPC76TPDZ', Veil: '9NB2X6P76F3V', Dyno: '9N5XXKQ1FF55' };
+const app = n => [...(STORE[n] ? [['Microsoft Store', `https://apps.microsoft.com/detail/${STORE[n]}`]] : []), ['Try it online', `https://iseetpanja212.github.io/${n.toLowerCase()}/`], ['Code', `https://github.com/IseetPanja212/${n.toLowerCase()}`]], pool = n => [['See the project', `https://github.com/Community-Dreams-Foundation-ProjectPool/${n}`]];
 const TOOLS = [
   { name: 'Keystone', bg: '#cbd2d8', ink: '#15181c', kind: 'key', text: "Finds what's wrong with a project schedule before your client does. It runs the 14 standard checks on a Primavera P6 file and tells you how to fix each one.", links: app('Keystone') },
   { name: 'Debrief', bg: '#f6d95f', ink: '#1b1d22', kind: 'deb', text: 'Messy meeting notes in, a clean log of who owes what out. The AI runs on your own computer, so private notes stay private.', links: app('Debrief') },
