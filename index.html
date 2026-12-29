@@ -5021,7 +5021,7 @@ const mailto = (subject, body) => `mailto:${MAIL}?subject=${encodeURIComponent(s
 beat((d, n) => { if (here === 'home' && HOME) HOME.tick(n); if (here === 'contact' && REACH) REACH.tick(n); if (here === 'about') ABOUT.tick(d); if (here === 'tools' && !WALL.el.hidden) WALL.tick(d); if (here === 'projects') SPIN.tick(d); });
 
 // get the two heavy pages ready while the first one is up, a sliver at a time, and only in moments when nothing else needs doing
-if (innerWidth > 819) setTimeout(() => { const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 5 }), 40)), jobs = [WALL.ahead(), BOXES.ahead()]; idle(function f(q) { do { if (!jobs.length) return; let r; try { r = jobs[0].next(); } catch { r = { done: true }; } if (r.done) jobs.shift(); if (r.value === 'wait') { setTimeout(idle, 30, f); return; } } while (q.timeRemaining() > 6); setTimeout(idle, 12, f); }); }, 2200);
+if (innerWidth > 819) setTimeout(() => { const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 120 }) : setTimeout(() => f({ timeRemaining: () => 5 }), 40), jobs = [WALL.ahead(), BOXES.ahead()]; idle(function f(q) { do { if (!jobs.length) return; let r; try { r = jobs[0].next(); } catch { r = { done: true }; } if (r.done) jobs.shift(); if (r.value === 'wait') { setTimeout(idle, 30, f); return; } } while (q.timeRemaining() > 3); setTimeout(idle, 12, f); }); }, 2200);
 
 pickHome('player');pickReach('card');show(location.hash);</script><script>// The cats, after the one Iseet draws: square head, ears up, a w for a mouth. Rounder and in colour. Catch one and you get its ticket.
 (() => {
